@@ -2076,13 +2076,9 @@ declare const Tx: {
                         maxVoteOverwrites?: number | undefined;
                         maxTotalCost?: number | undefined;
                         costExponent?: number | undefined;
-<<<<<<<< HEAD:build/js/index-f9ff5e35.d.ts
                         minValue?: number | undefined;
                         minTotalCost?: number | undefined;
-                    } & { [K_19 in Exclude<keyof I["payload"]["newProcess"]["process"]["voteOptions"], keyof ProcessVoteOptions>]: never; }) | undefined;
-========
                     } & { [K_20 in Exclude<keyof I["payload"]["newProcess"]["process"]["voteOptions"], keyof ProcessVoteOptions>]: never; }) | undefined;
->>>>>>>> 1a34741 (feat(vochain): add per-election csp census origins and weight certificate):build/js/index-16255af2.d.ts
                     censusOrigin?: CensusOrigin | undefined;
                     results?: ({
                         votes?: {
@@ -4037,13 +4033,9 @@ declare const Tx: {
                         maxVoteOverwrites?: number | undefined;
                         maxTotalCost?: number | undefined;
                         costExponent?: number | undefined;
-<<<<<<<< HEAD:build/js/index-f9ff5e35.d.ts
                         minValue?: number | undefined;
                         minTotalCost?: number | undefined;
-                    } & { [K_116 in Exclude<keyof I_1["payload"]["newProcess"]["process"]["voteOptions"], keyof ProcessVoteOptions>]: never; }) | undefined;
-========
                     } & { [K_121 in Exclude<keyof I_1["payload"]["newProcess"]["process"]["voteOptions"], keyof ProcessVoteOptions>]: never; }) | undefined;
->>>>>>>> 1a34741 (feat(vochain): add per-election csp census origins and weight certificate):build/js/index-16255af2.d.ts
                     censusOrigin?: CensusOrigin | undefined;
                     results?: ({
                         votes?: {
