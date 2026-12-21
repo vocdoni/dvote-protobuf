@@ -15,16 +15,20 @@ permissions:
 jobs:
   protobuf-build:
     runs-on: ubuntu-latest
+    env:
+      # The .npmrc that setup-node writes references ${NODE_AUTH_TOKEN} and yarn 1
+      # fails on an unset variable; npm publish authenticates through OIDC.
+      NODE_AUTH_TOKEN: XXXXX-XXXXX-XXXXX-XXXXX
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
           registry-url: "https://registry.npmjs.org"
       - name: Update npm (OIDC trusted publishing needs npm >= 11.5.1)
         run: npm install -g npm@latest
-      - uses: actions/setup-go@v3
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
       - name: Build
         run: |
           make clean
@@ -36,7 +40,7 @@ jobs:
         # forked repo, which fails with "fatal: invalid reference". On same-repo
         # PRs and pushes to master/tags the step runs as before.
         if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-        uses: stefanzweifel/git-auto-commit-action@v4
+        uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7.3.1
         with:
           commit_message: auto build commit
         env:
