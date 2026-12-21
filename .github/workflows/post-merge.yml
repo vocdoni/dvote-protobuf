@@ -15,6 +15,10 @@ permissions:
 jobs:
   protobuf-build:
     runs-on: ubuntu-latest
+    env:
+      # The .npmrc that setup-node writes references ${NODE_AUTH_TOKEN} and yarn 1
+      # fails on an unset variable; npm publish authenticates through OIDC.
+      NODE_AUTH_TOKEN: XXXXX-XXXXX-XXXXX-XXXXX
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
